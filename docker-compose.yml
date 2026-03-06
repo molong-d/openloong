@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  openloong:
+    build: .
+    container_name: openloong
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./workspace:/app/workspace
+      - ./logs:/app/logs
+      - ./memory.json:/app/memory.json
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - OPENAI_MODEL=${OPENAI_MODEL:-gpt-4o}
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+      - ANTHROPIC_MODEL=${ANTHROPIC_MODEL:-claude-sonnet-4-20250514}
+      - DEFAULT_PROVIDER=${DEFAULT_PROVIDER:-openai}
+      - BROWSER_HEADLESS=${BROWSER_HEADLESS:-false}
+      - LOG_LEVEL=${LOG_LEVEL:-INFO}
+    restart: unless-stopped
+    privileged: true
